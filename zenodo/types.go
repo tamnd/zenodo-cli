@@ -2,6 +2,7 @@ package zenodo
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -48,7 +49,7 @@ type ListOptions struct {
 // ─── wire types (unexported) ─────────────────────────────────────────────────
 
 type apiRecord struct {
-	ID       string      `json:"id"`
+	ID       int64       `json:"id"`
 	DOI      string      `json:"doi"`
 	Metadata apiMetadata `json:"metadata"`
 	Stats    apiStats    `json:"stats"`
@@ -83,40 +84,39 @@ type apiLicense struct {
 }
 
 type apiStats struct {
-	Downloads float64 `json:"downloads"`
-	Views     float64 `json:"views"`
+	Downloads int `json:"downloads"`
+	Views     int `json:"views"`
 }
 
 type apiLinks struct {
-	HTML string `json:"html"`
+	HTML string `json:"self_html"`
 }
 
 type searchResponse struct {
 	Hits struct {
-		Total struct {
-			Value int `json:"value"`
-		} `json:"total"`
-		Hits []apiRecord `json:"hits"`
+		Total int         `json:"total"`
+		Hits  []apiRecord `json:"hits"`
 	} `json:"hits"`
 }
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
 func apiToRecord(r apiRecord, rank int) Record {
+	idStr := strconv.FormatInt(r.ID, 10)
 	u := r.Links.HTML
 	if u == "" {
-		u = fmt.Sprintf("https://zenodo.org/records/%s", r.ID)
+		u = fmt.Sprintf("https://zenodo.org/records/%s", idStr)
 	}
 	return Record{
 		Rank:        rank,
-		ID:          r.ID,
+		ID:          idStr,
 		DOI:         r.DOI,
 		Title:       r.Metadata.Title,
 		Creators:    joinCreators(r.Metadata.Creators),
 		Type:        r.Metadata.ResourceType.Title,
 		Date:        r.Metadata.PubDate,
-		Downloads:   int(r.Stats.Downloads),
-		Views:       int(r.Stats.Views),
+		Downloads:   r.Stats.Downloads,
+		Views:       r.Stats.Views,
 		AccessRight: r.Metadata.AccessRight,
 		URL:         u,
 	}

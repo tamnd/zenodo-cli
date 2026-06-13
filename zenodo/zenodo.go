@@ -180,7 +180,7 @@ func (c *Client) recordByID(ctx context.Context, id string) (Record, error) {
 	if err := c.getJSON(ctx, rawURL, &r); err != nil {
 		return Record{}, err
 	}
-	if r.ID == "" {
+	if r.ID == 0 {
 		return Record{}, ErrNotFound
 	}
 	return apiToRecord(r, 0), nil
@@ -244,16 +244,15 @@ func (c *Client) Community(ctx context.Context, slug string, opts ListOptions) (
 	}
 	sort := opts.Sort
 	if sort == "" {
-		sort = "bestmatch"
+		sort = "newest"
 	}
 	params := url.Values{}
-	params.Set("communities", slug)
 	params.Set("size", strconv.Itoa(limit))
 	params.Set("sort", sort)
 	if opts.Type != "" {
 		params.Set("type", opts.Type)
 	}
-	rawURL := c.baseURL + "/records?" + params.Encode()
+	rawURL := c.baseURL + "/communities/" + url.PathEscape(slug) + "/records?" + params.Encode()
 	return c.fetchList(ctx, rawURL)
 }
 

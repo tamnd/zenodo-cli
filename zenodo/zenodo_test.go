@@ -68,9 +68,9 @@ func TestGetRetriesOn503(t *testing.T) {
 func TestSearchParsesResponse(t *testing.T) {
 	const payload = `{
 		"hits": {
-			"total": {"value": 1},
+			"total": 1,
 			"hits": [{
-				"id": "1234567",
+				"id": 1234567,
 				"doi": "10.5281/zenodo.1234567",
 				"metadata": {
 					"title": "Test Dataset",
@@ -84,8 +84,8 @@ func TestSearchParsesResponse(t *testing.T) {
 					"publication_date": "2024-01-15",
 					"access_right": "open"
 				},
-				"stats": {"downloads": 1234.0, "views": 5678.0},
-				"links": {"html": "https://zenodo.org/records/1234567"}
+				"stats": {"downloads": 1234, "views": 5678},
+				"links": {"self_html": "https://zenodo.org/records/1234567"}
 			}]
 		}
 	}`
@@ -123,9 +123,9 @@ func TestRecordByDOI(t *testing.T) {
 	// First request: DOI search; second request: not used (DOI path uses fetchList only).
 	const searchPayload = `{
 		"hits": {
-			"total": {"value": 1},
+			"total": 1,
 			"hits": [{
-				"id": "1234567",
+				"id": 1234567,
 				"doi": "10.5281/zenodo.1234567",
 				"metadata": {
 					"title": "DOI Record",
@@ -135,7 +135,7 @@ func TestRecordByDOI(t *testing.T) {
 					"access_right": "open"
 				},
 				"stats": {"downloads": 0, "views": 0},
-				"links": {"html": "https://zenodo.org/records/1234567"}
+				"links": {"self_html": "https://zenodo.org/records/1234567"}
 			}]
 		}
 	}`
