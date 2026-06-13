@@ -1,0 +1,10 @@
+title       = "zenodo"
+baseURL     = "https://zenodo-cli.tamnd.com/"
+description = "Browse Zenodo open research repository"
+contentDir  = "content"
+outputDir   = "public"
+theme       = "tago-doks"
+syntaxHighlight = "true"
+
+[params]
+github = "https://github.com/tamnd/zenodo-cli"
